@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"/>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"/>
+        <section class="container py-5">
+            <div class="row">
+                <div class="col-md-3"></div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h4>[[#{login.titulo}]]</h4>
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${param.error}" class="alert alert-danger">[[#{login.error}]]</div>
+                            <div th:if="${param.logout}" class="alert alert-success">[[#{login.logout}]]</div>
+                            <form method="post" th:action="@{/login}">
+                                <div class="mb-3">
+                                    <label>[[#{usuario.email}]]</label>
+                                    <input type="email" name="email" class="form-control" required="true"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label>[[#{usuario.password}]]</label>
+                                    <input type="password" name="password" class="form-control" required="true"/>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-right-to-bracket"></i> [[#{inicio.ingresar}]]
+                                </button>
+                                <a th:href="@{/registro/nuevo}" class="btn btn-success">[[#{inicio.registrarse}]]</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"/>
+        <footer th:replace="~{general/fragmentos :: footer}"/>
+    </body>
+</html>

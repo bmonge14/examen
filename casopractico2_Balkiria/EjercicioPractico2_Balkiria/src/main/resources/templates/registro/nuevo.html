@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"/>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"/>
+        <section class="container py-4">
+            <div class="row">
+                <div class="col-md-2"></div>
+                <div class="col-md-8">
+                    <form method="post" th:action="@{/registro/guardar}" th:object="${usuario}">
+                        <div class="card">
+                            <div class="card-header bg-info text-white">
+                                <h4>[[#{registro.titulo}]]</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label>[[#{usuario.nombre}]]</label>
+                                    <input type="text" class="form-control" th:field="*{nombre}"/>
+                                    <span class="text-danger" th:errors="*{nombre}"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label>[[#{usuario.email}]]</label>
+                                    <input type="email" class="form-control" th:field="*{email}"/>
+                                    <span class="text-danger" th:errors="*{email}"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label>[[#{usuario.password}]]</label>
+                                    <input type="password" class="form-control" th:field="*{password}"/>
+                                    <span class="text-danger" th:errors="*{password}"></span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]
+                                </button>
+                                <a th:href="@{/login}" class="btn btn-secondary">[[#{accion.regresar}]]</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <footer th:replace="~{general/fragmentos :: footer}"/>
+    </body>
+</html>

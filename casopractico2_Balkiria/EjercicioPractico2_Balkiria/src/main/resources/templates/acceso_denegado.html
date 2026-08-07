@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"/>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"/>
+        <section class="container py-5 text-center">
+            <div class="alert alert-danger">
+                <h3>[[#{acceso.denegado}]]</h3>
+                <a th:href="@{/}" class="btn btn-primary">[[#{accion.regresar}]]</a>
+            </div>
+        </section>
+        <footer th:replace="~{general/fragmentos :: footer}"/>
+    </body>
+</html>

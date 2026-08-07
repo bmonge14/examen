@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"/>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"/>
+        <section class="container py-4">
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h4>[[#{dashboard.pacienteEstado}]]</h4>
+                </div>
+                <div class="card-body">
+                    <form method="get" th:action="@{/dashboard/listado}">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <label>[[#{cita.paciente}]]</label>
+                                <select name="pacienteId" class="form-select" required="true">
+                                    <option value="">[[#{accion.seleccionar}]]</option>
+                                    <option th:each="p : ${pacientes}" th:value="${p.idUsuario}" th:text="${p.nombre}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-5">
+                                <label>[[#{cita.estado}]]</label>
+                                <select name="estado" class="form-select" required="true">
+                                    <option value="">[[#{accion.seleccionar}]]</option>
+                                    <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-grid align-self-end">
+                                <button type="submit" class="btn btn-primary">[[#{accion.consultar}]]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mb-4" th:if="${resultadoPaciente != null}">
+                <div class="card-header"><h4>[[#{dashboard.resultado}]]</h4></div>
+                <div class="card-body">
+                    <table class="table table-striped" th:if="${!resultadoPaciente.empty}">
+                        <thead><tr><th>[[#{cita.paciente}]]</th><th>[[#{cita.especialidad}]]</th><th>[[#{cita.fechaHora}]]</th><th>[[#{cita.estado}]]</th></tr></thead>
+                        <tbody>
+                            <tr th:each="c : ${resultadoPaciente}">
+                                <td>[[${c.paciente.nombre}]]</td>
+                                <td>[[${c.especialidad}]]</td>
+                                <td>[[${#temporals.format(c.fechaHora, 'dd/MM/yyyy HH:mm')}]]</td>
+                                <td>[[${c.estado}]]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div th:if="${resultadoPaciente.empty}" class="text-center">[[#{lista.vacia}]]</div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h4>[[#{dashboard.especialidadRango}]]</h4>
+                </div>
+                <div class="card-body">
+                    <form method="get" th:action="@{/dashboard/listado}">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label>[[#{cita.especialidad}]]</label>
+                                <select name="especialidad" class="form-select" required="true">
+                                    <option value="">[[#{accion.seleccionar}]]</option>
+                                    <option th:each="e : ${especialidades}" th:value="${e}" th:text="${e}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label>[[#{dashboard.inicio}]]</label>
+                                <input type="datetime-local" name="inicio" class="form-control" required="true"/>
+                            </div>
+                            <div class="col-md-3">
+                                <label>[[#{dashboard.fin}]]</label>
+                                <input type="datetime-local" name="fin" class="form-control" required="true"/>
+                            </div>
+                            <div class="col-md-2 d-grid align-self-end">
+                                <button type="submit" class="btn btn-primary">[[#{accion.consultar}]]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card text-center" th:if="${conteoEspecialidad != null}">
+                <div class="card-header"><h4>[[#{dashboard.totalRango}]]</h4></div>
+                <div class="card-body"><h2>[[${conteoEspecialidad}]]</h2></div>
+            </div>
+        </section>
+        <footer th:replace="~{general/fragmentos :: footer}"/>
+    </body>
+</html>

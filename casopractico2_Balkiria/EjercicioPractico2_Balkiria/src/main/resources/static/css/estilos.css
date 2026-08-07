@@ -1,0 +1,15 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.header .navbar {
+    background-color: #e9ecef;
+}
+
+.card {
+    border-radius: 0;
+}
+
+footer {
+    min-height: 55px;
+}
